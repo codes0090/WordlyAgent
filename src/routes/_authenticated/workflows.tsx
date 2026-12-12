@@ -69,6 +69,15 @@ function Workflows() {
   const ready = selected !== null && agent !== null && agent.status === "Active" && selected.prompt.trim() !== "";
   const notReadyReason = !selected ? "" : !agent ? "Choose an agent for this workflow." : agent.status !== "Active" ? `"${agent.name}" is ${agent.status.toLowerCase()}. Activate it on the Agents page.` : "Add the instructions this workflow should send to the agent.";
 
+  function runSelectedWorkflow() {
+    if (!selected) return;
+    if (!ready) {
+      toast.error(notReadyReason);
+      return;
+    }
+    void runWorkflow(selected);
+  }
+
   async function runWorkflow(flow: Workflow) {
     if (!flow.agent_id) return;
     setRunning(true);
@@ -141,10 +150,16 @@ function Workflows() {
           </div>
           {selected && (
             <Panel title={selected.name} icon={WorkflowIcon} className="min-w-0" right={
-              <div className="flex max-w-full items-center gap-1 rounded-xl border border-border bg-secondary/60 text-sm">
-                <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.max(50, z - 10))}>Zoom –</button>
-                <span className="px-2">{zoom}%</span>
-                <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.min(150, z + 10))}>Zoom +</button>
+              <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+                <PrimaryButton className="w-full sm:w-auto" disabled={running} onClick={runSelectedWorkflow}>
+                  {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+                  {running ? "Running…" : "Run Workflow"}
+                </PrimaryButton>
+                <div className="flex items-center gap-1 rounded-xl border border-border bg-secondary/60 text-sm">
+                  <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.max(50, z - 10))}>Zoom –</button>
+                  <span className="px-2">{zoom}%</span>
+                  <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.min(150, z + 10))}>Zoom +</button>
+                </div>
               </div>}>
               <div className="overflow-x-auto py-8">
                 <div className="flex min-w-max items-center justify-center gap-4 px-2 transition-transform" style={{ transform: `scale(${zoom / 100})` }}>
@@ -169,7 +184,6 @@ function Workflows() {
                   <GhostButton className="flex-1 py-2.5 sm:flex-none" onClick={() => { setEditing(selected); setFormOpen(true); }}><Pencil className="h-4 w-4" /> Edit</GhostButton>
                   <GhostButton className="flex-1 py-2.5 sm:flex-none" label="Delete workflow" onClick={() => setDeleting(selected)}><Trash2 className="h-4 w-4" /></GhostButton>
                   {selected.status !== "Active" && <GhostButton className="flex-1 py-2.5 sm:flex-none" onClick={() => setStatus.mutate({ id: selected.id, status: "Active" })}><Rocket className="h-4 w-4" /> Deploy</GhostButton>}
-                  <PrimaryButton className="w-full sm:w-auto" disabled={!ready || running} onClick={() => void runWorkflow(selected)}>{running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} {running ? "Running…" : "Run Workflow"}</PrimaryButton>
                 </div>
               </div>
               {lastResult && lastResult.flowId === selected.id && (
