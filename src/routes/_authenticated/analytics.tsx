@@ -59,21 +59,21 @@ function Analytics() {
   const barMax = Math.max(...bars, 1);
 
   return (
-    <div className="w-full min-w-0 space-y-6">
+    <div className="w-full min-w-0 space-y-6 overflow-x-hidden">
       <PageHero icon={BarChart3} crumb="Analytics" title="Analytics Dashboard" subtitle="Track your platform performance and growth." image={img}
-        action={<div className="flex items-center gap-1 rounded-full border border-border bg-secondary/60 p-1">{(Object.keys(ranges) as RangeKey[]).map((r) => <Chip key={r} active={range === r} onClick={() => setRange(r)}>{r}</Chip>)}</div>} />
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        action={<div className="flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border bg-secondary/60 p-1">{(Object.keys(ranges) as RangeKey[]).map((r) => <Chip key={r} active={range === r} onClick={() => setRange(r)}>{r}</Chip>)}</div>} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Users} tone="violet" layout="label-first" value={String(members.length)} label="Team Members" />
         <StatCard icon={Bot} tone="blue" layout="label-first" value={String(agents.filter((a) => a.status === "Active").length)} label="Active Agents" />
         <StatCard icon={CheckCircle2} tone="green" layout="label-first" value={String(completed.length)} label="Tasks Completed" spark={countPerDay(completed, 10)} />
         <StatCard icon={Zap} tone="orange" layout="label-first" value={formatRate(rate)} label="Success Rate" />
       </div>
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
-        <Panel title="Usage Overview" icon={BarChart3} right={<Legend items={[{ name: "Tasks created", tone: "violet" }, { name: "Completed", tone: "green" }]} />}>
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.6fr_1fr]">
+        <Panel title="Usage Overview" icon={BarChart3} className="min-w-0" right={<Legend items={[{ name: "Tasks created", tone: "violet" }, { name: "Completed", tone: "green" }]} />}>
           <CountChart days={days} series={[{ name: "Created", tone: "violet", data: created }, { name: "Completed", tone: "green", data: countPerDay(completed, days) }]} />
         </Panel>
-        <Panel title="Task Outcomes" icon={TrendingUp} right={<span className="text-sm text-muted-foreground">Last {days} days</span>}>
-          <div className="flex items-center gap-4 sm:gap-6">
+        <Panel title="Task Outcomes" icon={TrendingUp} className="min-w-0" right={<span className="text-sm text-muted-foreground">Last {days} days</span>}>
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
             <div className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full sm:h-36 sm:w-36" style={{ background: `conic-gradient(var(--violet) 0 ${donut * 0.6}%, var(--cyan) ${donut * 0.6}% ${donut}%, var(--muted) ${donut}%)` }}>
               <div className="grid h-20 w-20 place-items-center rounded-full bg-card text-center sm:h-28 sm:w-28"><div><div className="text-2xl font-bold sm:text-3xl">{formatRate(rate)}</div><div className="text-xs">Success Rate</div></div></div>
             </div>
@@ -84,8 +84,8 @@ function Analytics() {
           </div>
         </Panel>
       </div>
-      <div className="grid gap-5 xl:grid-cols-3">
-        <Panel title="Top Agents" icon={Star} iconTone="orange">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <Panel title="Top Agents" icon={Star} iconTone="orange" className="min-w-0">
           {topAgents.length === 0 ? <p className="text-sm text-muted-foreground">No tasks in this period yet.</p> : (
             <div className="space-y-4">{topAgents.map((a) => {
               const share = Math.round((a.n / inRange.length) * 100);
@@ -93,7 +93,7 @@ function Analytics() {
             })}</div>
           )}
         </Panel>
-        <Panel title="Recent Activity" icon={Zap}>
+        <Panel title="Recent Activity" icon={Zap} className="min-w-0">
           {activity.length === 0 ? <p className="text-sm text-muted-foreground">Nothing yet.</p> : (
             <ul className="space-y-3">{activity.slice(0, 6).map((a) => {
               const look = activityLook[a.kind] ?? { icon: Activity, tone: "violet" as const };
@@ -101,10 +101,10 @@ function Analytics() {
             })}</ul>
           )}
         </Panel>
-        <Panel title="Performance Insights" icon={Lightbulb}>
-          <div className="flex items-center gap-4">
+        <Panel title="Performance Insights" icon={Lightbulb} className="min-w-0">
+          <div className="flex min-w-0 items-center gap-4">
             <IconTile icon={change === null ? Minus : change >= 0 ? ArrowUp : ArrowDown} tone={change === null ? "blue" : change >= 0 ? "green" : "orange"} size="lg" />
-            <div><div className="text-3xl font-bold">{change === null ? inRange.length : `${change >= 0 ? "+" : ""}${change}%`}</div><div className="text-sm">{change === null ? "Tasks this period" : "Tasks vs previous period"}</div></div>
+            <div className="min-w-0"><div className="text-2xl font-bold sm:text-3xl">{change === null ? inRange.length : `${change >= 0 ? "+" : ""}${change}%`}</div><div className="break-words text-sm">{change === null ? "Tasks this period" : "Tasks vs previous period"}</div></div>
           </div>
           <p className="mt-4 text-sm text-foreground/80">
             {inRange.length === 0 ? "Run a few tasks to start seeing trends here." : change === null ? `You ran ${inRange.length} tasks in the last ${days} days. There is no earlier period to compare with yet.` : `You ran ${inRange.length} tasks in the last ${days} days, compared with ${previous.length} in the ${days} days before.`}

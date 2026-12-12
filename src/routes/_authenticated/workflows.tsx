@@ -91,10 +91,10 @@ function Workflows() {
   const openCreate = () => { setEditing(null); setFormOpen(true); };
 
   return (
-    <div className="w-full min-w-0 space-y-6">
+    <div className="w-full min-w-0 space-y-6 overflow-x-hidden">
       <PageHero icon={AudioWaveform} crumb="Workflows" title="Powerful" highlight="Workflows" subtitle="Automate complex tasks with visual workflows and AI agents." image={hero}
-        action={<PrimaryButton onClick={openCreate}><Plus className="h-4 w-4" /> Create Workflow <ArrowRight className="h-4 w-4" /></PrimaryButton>} />
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        action={<PrimaryButton className="w-full sm:w-auto" onClick={openCreate}><Plus className="h-4 w-4" /> Create Workflow <ArrowRight className="h-4 w-4" /></PrimaryButton>} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Bot} tone="violet" value={String(flows.length)} label="Total Workflows" />
         <StatCard icon={Play} tone="green" value={String(count("Active"))} label="Active Workflows" />
         <StatCard icon={CheckCircle2} tone="blue" value={String(flowTasks.length)} label="Tasks Executed" />
@@ -104,8 +104,8 @@ function Workflows() {
         <EmptyState icon={WorkflowIcon} title="No workflows yet" text="A workflow saves a job you repeat often: pick an agent, write the instructions once, and run it with one click."
           action={<PrimaryButton onClick={openCreate}><Plus className="h-4 w-4" /> Create Workflow</PrimaryButton>} />
       ) : (
-        <div className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
-          <div className="panel p-4">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_1.4fr]">
+          <div className="panel min-w-0 p-4">
             <div className="flex flex-wrap gap-2">
               {tabs.map((l) => (
                 <button key={l} type="button" aria-pressed={tab === l} onClick={() => setTab(l)} className={cn("rounded-full px-4 py-1.5 text-sm", tab === l ? "bg-gradient-primary text-primary-foreground" : "bg-secondary/70")}>{l} <span className="ml-1 opacity-80">{l === "All" ? flows.length : count(l)}</span></button>
@@ -124,7 +124,7 @@ function Workflows() {
                     <IconTile icon={iconFor(a?.icon ?? "Bot")} tone={toneFor(a?.tone ?? "blue")} />
                     <button type="button" onClick={() => setSelectedId(f.id)} className="min-w-0 flex-1 text-left">
                       <div className="flex items-center justify-between gap-2"><span className="min-w-0 truncate font-semibold">{f.name}</span><Status s={f.status} /></div>
-                      <p className="text-sm text-muted-foreground">{f.description || "No description"}</p>
+                      <p className="break-words text-sm text-muted-foreground">{f.description || "No description"}</p>
                       <div className="mt-2 flex flex-wrap gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1"><Timer className="h-3.5 w-3.5" />{a?.name ?? "No agent"}</span>
                         <span className="flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" />Updated {timeAgo(f.updated_at)}</span>
@@ -140,8 +140,8 @@ function Workflows() {
             </ul>
           </div>
           {selected && (
-            <Panel title={selected.name} icon={WorkflowIcon} right={
-              <div className="flex items-center gap-1 rounded-xl border border-border bg-secondary/60 text-sm">
+            <Panel title={selected.name} icon={WorkflowIcon} className="min-w-0" right={
+              <div className="flex max-w-full items-center gap-1 rounded-xl border border-border bg-secondary/60 text-sm">
                 <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.max(50, z - 10))}>Zoom –</button>
                 <span className="px-2">{zoom}%</span>
                 <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.min(150, z + 10))}>Zoom +</button>
@@ -157,19 +157,19 @@ function Workflows() {
               </div>
               <div className="rounded-xl border border-border bg-secondary/40 p-4 text-sm">
                 <div className="mb-1 font-medium text-muted-foreground">Instructions sent to the agent</div>
-                <p className="whitespace-pre-wrap">{selected.prompt || "None yet."}</p>
+                <p className="break-words whitespace-pre-wrap">{selected.prompt || "None yet."}</p>
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 {ready ? (
                   <div className="flex items-center gap-2 rounded-xl border border-green/40 bg-green/10 px-4 py-2.5 text-green"><CheckCircle2 className="h-5 w-5" /> Workflow is ready to use!</div>
                 ) : (
                   <div className="flex items-center gap-2 rounded-xl border border-orange/40 bg-orange/10 px-4 py-2.5 text-sm text-orange"><AlertCircle className="h-5 w-5 shrink-0" /> {notReadyReason}</div>
                 )}
-                <div className="flex flex-wrap gap-3">
-                  <GhostButton className="py-2.5" onClick={() => { setEditing(selected); setFormOpen(true); }}><Pencil className="h-4 w-4" /> Edit</GhostButton>
-                  <GhostButton className="py-2.5" label="Delete workflow" onClick={() => setDeleting(selected)}><Trash2 className="h-4 w-4" /></GhostButton>
-                  {selected.status !== "Active" && <GhostButton className="py-2.5" onClick={() => setStatus.mutate({ id: selected.id, status: "Active" })}><Rocket className="h-4 w-4" /> Deploy</GhostButton>}
-                  <PrimaryButton disabled={!ready || running} onClick={() => void runWorkflow(selected)}>{running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} {running ? "Running…" : "Run Workflow"}</PrimaryButton>
+                <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:gap-3">
+                  <GhostButton className="flex-1 py-2.5 sm:flex-none" onClick={() => { setEditing(selected); setFormOpen(true); }}><Pencil className="h-4 w-4" /> Edit</GhostButton>
+                  <GhostButton className="flex-1 py-2.5 sm:flex-none" label="Delete workflow" onClick={() => setDeleting(selected)}><Trash2 className="h-4 w-4" /></GhostButton>
+                  {selected.status !== "Active" && <GhostButton className="flex-1 py-2.5 sm:flex-none" onClick={() => setStatus.mutate({ id: selected.id, status: "Active" })}><Rocket className="h-4 w-4" /> Deploy</GhostButton>}
+                  <PrimaryButton className="w-full sm:w-auto" disabled={!ready || running} onClick={() => void runWorkflow(selected)}>{running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} {running ? "Running…" : "Run Workflow"}</PrimaryButton>
                 </div>
               </div>
               {lastResult && lastResult.flowId === selected.id && (

@@ -128,15 +128,15 @@ function SettingsPage() {
   return (
     <div className="w-full min-w-0 space-y-6">
       <PageHero title="Settings" subtitle="Manage your WorldyAgent account and preferences." image={img} />
-      <div className="grid gap-5 xl:grid-cols-[240px_1fr_1fr]">
-        <nav aria-label="Settings sections" className="panel grid h-fit grid-cols-2 gap-1 p-3 sm:grid-cols-3 xl:row-span-3 xl:grid-cols-1">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[240px_minmax(0,1fr)_minmax(0,1fr)]">
+        <nav aria-label="Settings sections" className="panel grid h-fit min-w-0 grid-cols-2 gap-1 p-3 sm:grid-cols-3 xl:row-span-3 xl:grid-cols-1">
           {nav.map((n) => (
-            <button key={n.id} type="button" onClick={() => go(n.id)} className={cn("flex min-w-0 w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition sm:gap-3 sm:px-4", tab === n.id ? "bg-gradient-primary shadow-glow" : "hover:bg-accent")}>
-              <n.i className="h-5 w-5 shrink-0" /> <span className="min-w-0">{n.l}</span>
+            <button key={n.id} type="button" onClick={() => go(n.id)} className={cn("flex min-h-11 min-w-0 w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition sm:gap-3 sm:px-4", tab === n.id ? "bg-gradient-primary shadow-glow" : "hover:bg-accent")}>
+              <n.i className="h-5 w-5 shrink-0" /> <span className="min-w-0 break-words">{n.l}</span>
             </button>
           ))}
         </nav>
-        <div id="account">
+        <div id="account" className="min-w-0 scroll-mt-24">
           <Panel title="Account Settings" icon={User} right={!editingName ? <GhostButton onClick={() => { setName(profile.full_name); setEditingName(true); }}>Edit Profile</GhostButton> : undefined}>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
               <div className="flex shrink-0 flex-col items-center gap-2">
@@ -162,7 +162,7 @@ function SettingsPage() {
             </div>
           </Panel>
         </div>
-        <div id="workspace">
+        <div id="workspace" className="min-w-0 scroll-mt-24">
           <Panel title="Workspace" icon={Building2} iconTone="cyan">
             <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveWorkspace.mutate(wsName.trim()); }}>
               <Field label="Workspace name" {...(session.isAdmin ? {} : { hint: "Only the owner and admins can rename the workspace." })}>
@@ -172,7 +172,7 @@ function SettingsPage() {
             </form>
           </Panel>
         </div>
-        <div id="security">
+        <div id="security" className="min-w-0 scroll-mt-24">
           <Panel title="Security Settings" icon={Shield} iconTone="cyan">
             <div className="space-y-3 text-sm">
               <div className="flex flex-wrap items-center gap-3"><Lock className="h-5 w-5 text-violet" /><span className="min-w-0 flex-1">Password</span><GhostButton onClick={() => setPwOpen(true)}>Change</GhostButton></div>
@@ -180,7 +180,7 @@ function SettingsPage() {
             </div>
           </Panel>
         </div>
-        <div id="appearance">
+        <div id="appearance" className="min-w-0 scroll-mt-24">
           <Panel title="Appearance" icon={Palette} iconTone="cyan">
             <div className="flex flex-wrap gap-5">
               <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:gap-3">{themes.map((t) => (
@@ -190,7 +190,7 @@ function SettingsPage() {
             </div>
           </Panel>
         </div>
-        <div id="danger">
+        <div id="danger" className="min-w-0 scroll-mt-24">
           <Panel title="Danger Zone" icon={AlertTriangle} iconTone="orange">
             <div className="flex flex-col gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1"><div className="font-medium text-destructive">Delete Account</div><div className="text-xs text-muted-foreground">Permanently delete your account and all data.</div></div>
