@@ -93,7 +93,7 @@ function Team() {
       </div>
       <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
         <Panel title="Team Members" icon={Users} right={<label className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-border bg-secondary/60 px-3 py-2 sm:w-auto"><Search className="h-4 w-4 shrink-0" /><input aria-label="Search members" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search members..." className="w-full min-w-0 bg-transparent text-sm outline-hidden sm:w-36" /></label>}>
-          <div className="overflow-x-auto"><table className="w-full min-w-[600px] text-sm">
+          <div className="hidden overflow-x-auto md:block"><table className="w-full min-w-[600px] text-sm">
             <thead className="text-left text-muted-foreground"><tr>{["Member", "Role", "Status", "Joined", "Actions"].map((h) => <th key={h} className="pb-3 font-medium">{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-border">
               {list.map((m, i) => (
@@ -128,6 +128,49 @@ function Team() {
               ))}
             </tbody>
           </table></div>
+          <div className="space-y-3 md:hidden">
+            {list.map((m, i) => (
+              <div key={m.user_id} className="min-w-0 rounded-xl border border-border bg-secondary/30 p-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <UserAvatar name={m.full_name || m.email} path={m.avatar_path} className={cn("h-10 w-10 shrink-0", !m.avatar_path && avatarTones[i % avatarTones.length])} />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-medium">{m.full_name || m.email}{m.user_id === session.userId && <span className="ml-1 text-xs text-muted-foreground">(you)</span>}</div>
+                    <div className="break-all text-xs text-muted-foreground">{m.email}</div>
+                  </div>
+                  {(canRemove(m) || (session.isOwner && m.role !== "owner")) && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger aria-label={`Actions for ${m.full_name || m.email}`} className="shrink-0 rounded-lg border border-border p-1.5"><MoreHorizontal className="h-4 w-4" /></DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        {session.isOwner && m.role === "member" && <DropdownMenuItem onSelect={() => setMemberRole.mutate({ id: m.user_id, role: "admin" })}><ShieldPlus className="h-4 w-4" /> Make admin</DropdownMenuItem>}
+                        {session.isOwner && m.role === "admin" && <DropdownMenuItem onSelect={() => setMemberRole.mutate({ id: m.user_id, role: "member" })}><User className="h-4 w-4" /> Make member</DropdownMenuItem>}
+                        {canRemove(m) && <DropdownMenuItem className="text-destructive" onSelect={() => setRemoving(m)}>{m.user_id === session.userId ? <><LogOut className="h-4 w-4" /> Leave workspace</> : <><UserMinus className="h-4 w-4" /> Remove</>}</DropdownMenuItem>}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className={cn("rounded-full px-3 py-1 text-xs font-medium", roleStyle[m.role])}>{roleLabel[m.role]}</span>
+                  <Status s="Active" />
+                  <span className="text-xs text-muted-foreground">Joined {formatDate(m.created_at)}</span>
+                </div>
+              </div>
+            ))}
+            {invites.map((v) => (
+              <div key={v.id} className="min-w-0 rounded-xl border border-border bg-secondary/30 p-3">
+                <div className="break-all text-sm font-medium">{v.email}</div>
+                <div className="mt-1 text-xs text-muted-foreground">Invited {formatDate(v.created_at)}</div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className={cn("rounded-full px-3 py-1 text-xs font-medium", roleStyle[v.role])}>{v.role === "admin" ? "Admin" : "Member"}</span>
+                  <Status s="Pending" />
+                  <span className="ml-auto flex shrink-0 gap-2">
+                    <button type="button" aria-label={`Copy invite link for ${v.email}`} title="Copy invite link" onClick={() => copyLink(v.token)} className="rounded-lg border border-border p-1.5"><Copy className="h-4 w-4" /></button>
+                    <button type="button" aria-label={`Cancel invite for ${v.email}`} title="Cancel invite" onClick={() => cancel.mutate(v.id)} className="rounded-lg border border-border p-1.5"><X className="h-4 w-4" /></button>
+                  </span>
+                </div>
+              </div>
+            ))}
+            {list.length === 0 && invites.length === 0 && <p className="py-4 text-sm text-muted-foreground">No members match your search.</p>}
+          </div>
         </Panel>
         <div className="space-y-5">
           <Panel title="Invite New Member" icon={Send}>

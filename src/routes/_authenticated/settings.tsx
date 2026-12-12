@@ -183,8 +183,8 @@ function SettingsPage() {
         <div id="appearance">
           <Panel title="Appearance" icon={Palette} iconTone="cyan">
             <div className="flex flex-wrap gap-5">
-              <div className="flex gap-3">{themes.map((t) => (
-                <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => { applyTheme(t.id); saveProfile.mutate({ theme: t.id }); }} className={cn("flex w-20 flex-col items-center gap-2 rounded-xl border p-3 text-sm transition", theme === t.id ? "border-violet bg-violet/20" : "border-border bg-secondary/50 hover:bg-accent")}><t.i className="h-6 w-6" />{t.l}</button>
+              <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:gap-3">{themes.map((t) => (
+                <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => { applyTheme(t.id); saveProfile.mutate({ theme: t.id }); }} className={cn("flex min-w-0 flex-col items-center gap-2 rounded-xl border p-2 text-sm transition sm:w-20 sm:p-3", theme === t.id ? "border-violet bg-violet/20" : "border-border bg-secondary/50 hover:bg-accent")}><t.i className="h-6 w-6" />{t.l}</button>
               ))}</div>
               <div><div className="mb-2 text-sm">Accent Color</div><div className="grid grid-cols-3 gap-2">{accents.map((c) => <button key={c} type="button" aria-label={`Accent ${c}`} aria-pressed={profile.accent === c} onClick={() => saveProfile.mutate({ accent: c })} className={cn("h-7 w-7 rounded-full", profile.accent === c && "ring-3 ring-foreground/70")} style={{ background: c === "violet" ? "oklch(0.62 0.25 295)" : `var(--${c})` }} />)}</div></div>
             </div>
