@@ -129,16 +129,16 @@ function SettingsPage() {
     <div className="w-full min-w-0 space-y-6">
       <PageHero title="Settings" subtitle="Manage your WorldyAgent account and preferences." image={img} />
       <div className="grid gap-5 xl:grid-cols-[240px_1fr_1fr]">
-        <nav aria-label="Settings sections" className="panel h-fit space-y-1 p-3 xl:row-span-3">
+        <nav aria-label="Settings sections" className="panel grid h-fit grid-cols-2 gap-1 p-3 sm:grid-cols-3 xl:row-span-3 xl:grid-cols-1">
           {nav.map((n) => (
-            <button key={n.id} type="button" onClick={() => go(n.id)} className={cn("flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-sm transition", tab === n.id ? "bg-gradient-primary shadow-glow" : "hover:bg-accent")}>
-              <n.i className="h-5 w-5" /> {n.l}
+            <button key={n.id} type="button" onClick={() => go(n.id)} className={cn("flex min-w-0 w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition sm:gap-3 sm:px-4", tab === n.id ? "bg-gradient-primary shadow-glow" : "hover:bg-accent")}>
+              <n.i className="h-5 w-5 shrink-0" /> <span className="min-w-0">{n.l}</span>
             </button>
           ))}
         </nav>
         <div id="account">
           <Panel title="Account Settings" icon={User} right={!editingName ? <GhostButton onClick={() => { setName(profile.full_name); setEditingName(true); }}>Edit Profile</GhostButton> : undefined}>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
               <div className="flex shrink-0 flex-col items-center gap-2">
                 <div className="relative">
                   <UserAvatar name={displayName} path={profile.avatar_path} className="h-24 w-24 text-3xl shadow-glow" />
