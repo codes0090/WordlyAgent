@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { User, Shield, Palette, Mail, CalendarDays, Lock, Monitor, Sun, Moon, AlertTriangle, Trash2, Camera, Building2 } from "lucide-react";
 import { toast } from "sonner";
-import img from "@/assets/hero_gear.webp.asset.json";
+import img from "../../../image-originals/hero_gear.webp";
 import { PageHero, Panel, GhostButton, PrimaryButton, Field, fieldClass } from "@/components/app/kit";
 import { Modal } from "@/components/app/dialogs";
 import { UserAvatar } from "@/components/app/avatar";
@@ -127,7 +127,7 @@ function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHero title="Settings" subtitle="Manage your WorldyAgent account and preferences." image={img.url} />
+      <PageHero title="Settings" subtitle="Manage your WorldyAgent account and preferences." image={img} />
       <div className="grid gap-5 xl:grid-cols-[240px_1fr_1fr]">
         <nav aria-label="Settings sections" className="panel h-fit space-y-1 p-3 xl:row-span-3">
           {nav.map((n) => (

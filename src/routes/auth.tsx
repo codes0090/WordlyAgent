@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, Lock, LogIn, Mail, MailCheck, User } from "lucide-react";
 import { toast } from "sonner";
-import loginHero from "@/assets/login-hero.webp.asset.json";
+import loginHero from "../../image-originals/login-hero.webp";
 import { LogoImage } from "@/components/app/logo";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -98,7 +98,7 @@ function AuthPage() {
       <div className="relative grid min-h-screen lg:grid-cols-[58%_42%]">
         <div className="absolute inset-0 lg:relative lg:min-h-screen">
           <img
-            src={loginHero.url}
+            src={loginHero}
             alt="WorldyAgent robot beside a glowing digital globe"
             fetchPriority="high"
             className="h-full w-full object-cover object-center opacity-20 lg:opacity-100"

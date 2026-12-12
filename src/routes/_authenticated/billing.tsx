@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   ListChecks,
 } from "lucide-react";
-import img from "@/assets/hero_card.webp.asset.json";
+import img from "../../../image-originals/hero_card.webp";
 import {
   PageHero,
   Panel,
@@ -127,7 +127,7 @@ function Billing() {
         title="Billing &"
         highlight="Subscription"
         subtitle="Manage your subscription, view invoices and track usage."
-        image={img.url}
+        image={img}
         action={
           <span className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/70 px-3 py-2 text-sm">
             <ShieldCheck className="h-4 w-4 text-blue" /> Secure & Encrypted

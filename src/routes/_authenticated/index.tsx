@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Bot, Zap, Workflow, BarChart3, Check, Plus, Rocket, PlusCircle, Store, KeyRound, ArrowRight, Activity, UserPlus, AlertCircle, type LucideIcon } from "lucide-react";
-import globe from "@/assets/hero_globe_clean.webp.asset.json";
-import cube from "@/assets/cube_promo.webp.asset.json";
+import globe from "../../../image-originals/hero_globe_clean.webp";
+import cube from "../../../image-originals/cube_promo.webp";
 import { StatCard, Panel, CountChart, Legend, IconTile, type Tone } from "@/components/app/kit";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
 import { activityQuery, agentsQuery, tasksQuery, useSession, workflowsQuery } from "@/lib/data";
@@ -45,7 +45,7 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <section className="relative min-h-[150px] sm:min-h-[230px]">
-        <img src={globe.url} alt="" fetchPriority="high" className="hero-art pointer-events-none absolute -top-16 right-0 hidden h-[290px] md:block" />
+        <img src={globe} alt="" fetchPriority="high" className="hero-art pointer-events-none absolute -top-16 right-0 hidden h-[290px] md:block" />
         <div className="relative z-10 pt-8">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Welcome back, <span className="text-gradient">{firstName}</span> 👋</h1>
           <p className="mt-3 text-lg text-foreground/80">Your AI workspace is ready. Let's build something amazing today!</p>
@@ -98,7 +98,7 @@ function Dashboard() {
           </div>
         </Panel>
         <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-violet to-blue p-7 text-primary-foreground">
-          <img src={cube.url} alt="" loading="lazy" className="absolute right-2 top-1/2 hidden h-40 -translate-y-1/2 sm:block" style={{ maskImage: "radial-gradient(ellipse, black 55%, transparent 80%)" }} />
+          <img src={cube} alt="" loading="lazy" className="absolute right-2 top-1/2 hidden h-40 -translate-y-1/2 sm:block" style={{ maskImage: "radial-gradient(ellipse, black 55%, transparent 80%)" }} />
           <div className="relative max-w-sm">
             <h3 className="text-2xl font-bold">Automate More. Do More.</h3>
             <p className="mt-2 text-sm text-primary-foreground/90">Discover powerful agents, automate complex tasks and grow faster with WorldyAgent.</p>

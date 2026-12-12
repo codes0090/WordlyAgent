@@ -2,8 +2,8 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Store, CheckCircle2, Star, Plus, Crown, ArrowRight, Rocket, Box, BarChart3, Library, Check } from "lucide-react";
-import hero from "@/assets/hero_marketplace.webp.asset.json";
-import globe from "@/assets/hero_globe.webp.asset.json";
+import hero from "../../../image-originals/hero_marketplace.webp";
+import globe from "../../../image-originals/hero_globe.webp";
 import { PageHero, Chip, IconTile, EmptyState } from "@/components/app/kit";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,7 +51,7 @@ function Marketplace() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={Store} crumb="Marketplace" title="Discover Powerful" highlight="AI Agents" subtitle="Explore, use and customize pre-built agents to supercharge your productivity." image={hero.url} />
+      <PageHero icon={Store} crumb="Marketplace" title="Discover Powerful" highlight="AI Agents" subtitle="Explore, use and customize pre-built agents to supercharge your productivity." image={hero} />
       <div className="-mt-4 flex flex-wrap gap-6 text-sm">{[`${items.length} Ready-Made Agents`, "One-Click Install", "Fully Customizable"].map((x) => <span key={x} className="flex items-center gap-2"><CheckCircle2 className="h-5 w-5 text-green" />{x}</span>)}</div>
       <div className="flex flex-wrap items-center gap-2.5">
         {cats.map((c) => <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}
@@ -103,7 +103,7 @@ function Marketplace() {
         </div>
       </div>
       <div className="relative flex flex-wrap items-center gap-6 overflow-hidden rounded-2xl border border-border bg-linear-to-r from-blue/25 to-card p-6">
-        <img src={globe.url} alt="" loading="lazy" className="h-24 w-auto" style={{ maskImage: "radial-gradient(ellipse, black 50%, transparent 75%)" }} />
+        <img src={globe} alt="" loading="lazy" className="h-24 w-auto" style={{ maskImage: "radial-gradient(ellipse, black 50%, transparent 75%)" }} />
         <div className="flex-1"><h3 className="text-2xl font-bold">Put Your <span className="text-gradient">Agents</span> to Work</h3><p className="text-sm text-muted-foreground">Agents you add appear in your library, ready to take on tasks.</p></div>
         <Link to="/tasks" className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-5 py-2.5 font-semibold shadow-glow">Create a Task <ArrowRight className="h-4 w-4" /></Link>
       </div>

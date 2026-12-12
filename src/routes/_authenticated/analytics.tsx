@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { BarChart3, Users, Bot, CheckCircle2, Zap, TrendingUp, Star, UserPlus, Lightbulb, ArrowUp, ArrowDown, Check, Plus, AlertCircle, Activity, Minus, type LucideIcon } from "lucide-react";
-import img from "@/assets/hero_chart.webp.asset.json";
+import img from "../../../image-originals/hero_chart.webp";
 import { PageHero, StatCard, Panel, CountChart, Legend, Bar, Chip, IconTile, type Tone } from "@/components/app/kit";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
 import { activityQuery, agentsQuery, membersQuery, tasksQuery, useSession } from "@/lib/data";
@@ -60,7 +60,7 @@ function Analytics() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={BarChart3} crumb="Analytics" title="Analytics Dashboard" subtitle="Track your platform performance and growth." image={img.url}
+      <PageHero icon={BarChart3} crumb="Analytics" title="Analytics Dashboard" subtitle="Track your platform performance and growth." image={img}
         action={<div className="flex items-center gap-1 rounded-full border border-border bg-secondary/60 p-1">{(Object.keys(ranges) as RangeKey[]).map((r) => <Chip key={r} active={range === r} onClick={() => setRange(r)}>{r}</Chip>)}</div>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Users} tone="violet" layout="label-first" value={String(members.length)} label="Team Members" />

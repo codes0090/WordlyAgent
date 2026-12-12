@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { KeyRound, BarChart3, CheckCircle2, Lock, Copy, AlertCircle, Plus, Code2, Trash2, Zap, BookOpen, Bot, Webhook, ArrowRight, History, Ban, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
-import img from "@/assets/hero_key.webp.asset.json";
+import img from "../../../image-originals/hero_key.webp";
 import { PageHero, StatCard, Panel, CountChart, Legend, GhostButton, PrimaryButton, Status, EmptyState, Field, fieldClass } from "@/components/app/kit";
 import { ConfirmDialog, Modal } from "@/components/app/dialogs";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
@@ -66,7 +66,7 @@ function ApiKeys() {
   if (!session.isAdmin) {
     return (
       <div className="space-y-6">
-        <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img.url} />
+        <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img} />
         <EmptyState icon={ShieldAlert} title="Only owners and admins can manage API keys" text="Ask the workspace owner to make you an admin, or to create a key for you." />
       </div>
     );
@@ -74,7 +74,7 @@ function ApiKeys() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img.url} />
+      <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={KeyRound} tone="violet" value={String(keys.length)} label="Total Keys" />
         <StatCard icon={CheckCircle2} tone="green" value={String(keys.filter((k) => k.status === "Active").length)} label="Active Keys" />

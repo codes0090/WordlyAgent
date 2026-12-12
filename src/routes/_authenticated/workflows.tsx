@@ -4,7 +4,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Workflow as WorkflowIcon, Bot, Play, CheckCircle2, Clock, Plus, ArrowRight, Search, Zap, Database, Rocket, CalendarDays, Timer, AudioWaveform, Pencil, Trash2, Loader2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
-import hero from "@/assets/hero_workflow.webp.asset.json";
+import hero from "../../../image-originals/hero_workflow.webp";
 import { PageHero, PrimaryButton, StatCard, Toggle, Status, IconTile, GhostButton, Panel, EmptyState, Field, fieldClass } from "@/components/app/kit";
 import { ConfirmDialog, Modal } from "@/components/app/dialogs";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
@@ -92,7 +92,7 @@ function Workflows() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={AudioWaveform} crumb="Workflows" title="Powerful" highlight="Workflows" subtitle="Automate complex tasks with visual workflows and AI agents." image={hero.url}
+      <PageHero icon={AudioWaveform} crumb="Workflows" title="Powerful" highlight="Workflows" subtitle="Automate complex tasks with visual workflows and AI agents." image={hero}
         action={<PrimaryButton onClick={openCreate}><Plus className="h-4 w-4" /> Create Workflow <ArrowRight className="h-4 w-4" /></PrimaryButton>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Bot} tone="violet" value={String(flows.length)} label="Total Workflows" />

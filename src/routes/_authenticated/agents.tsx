@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Bot, Play, Pause, CheckCircle2, Plus, Search, ArrowUpDown, Timer, CalendarDays, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
-import robot from "@/assets/hero_robot.webp.asset.json";
+import robot from "../../../image-originals/hero_robot.webp";
 import { PageHero, PrimaryButton, Chip, Toggle, Status, IconTile, GhostButton, EmptyState, type Tone } from "@/components/app/kit";
 import { AgentDialog } from "@/components/app/agent-dialog";
 import { ConfirmDialog } from "@/components/app/dialogs";
@@ -59,7 +59,7 @@ function Agents() {
 
   return (
     <div className="space-y-6">
-      <PageHero title="Agents" subtitle="Create, manage and deploy powerful AI agents to automate your work." image={robot.url} />
+      <PageHero title="Agents" subtitle="Create, manage and deploy powerful AI agents to automate your work." image={robot} />
       <div className="flex flex-wrap items-center gap-5">
         <div className="panel grid flex-1 grid-cols-2 gap-4 p-5 md:grid-cols-4">
           {[

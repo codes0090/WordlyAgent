@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Users, Crown, User, CalendarDays, Search, MoreHorizontal, Send, Mail, ShieldCheck, Bot, Workflow, CreditCard, KeyRound, Copy, X, UserMinus, ShieldPlus, LogOut } from "lucide-react";
 import { toast } from "sonner";
-import img from "@/assets/hero_team.webp.asset.json";
+import img from "../../../image-originals/hero_team.webp";
 import { PageHero, StatCard, Panel, PrimaryButton, Status, fieldClass } from "@/components/app/kit";
 import { ConfirmDialog } from "@/components/app/dialogs";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
@@ -84,7 +84,7 @@ function Team() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={Users} crumb="Team" title="Your Team" subtitle="Manage your team members, roles and permissions." image={img.url} />
+      <PageHero icon={Users} crumb="Team" title="Your Team" subtitle="Manage your team members, roles and permissions." image={img} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Users} tone="violet" layout="label-first" value={String(members.length)} label="Total Members" />
         <StatCard icon={Crown} tone="green" layout="label-first" value={String(members.filter((m) => m.role !== "member").length)} label="Owner & Admins" />

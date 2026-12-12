@@ -4,7 +4,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Play, Pause, Plus, Search, Clock, MoreHorizontal, CalendarDays, AlertCircle, Trash2, Download, Zap, ListChecks, BarChart3, Loader2, Eye, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import hero from "@/assets/hero_tasks.webp.asset.json";
+import hero from "../../../image-originals/hero_tasks.webp";
 import { PageHero, PrimaryButton, StatCard, IconTile, GhostButton, Panel, Sparkline, EmptyState, Field, fieldClass } from "@/components/app/kit";
 import { ConfirmDialog, Modal } from "@/components/app/dialogs";
 import { PageError, PageNotFound, PagePending } from "@/components/app/page-states";
@@ -95,7 +95,7 @@ function Tasks() {
 
   return (
     <div className="space-y-6">
-      <PageHero icon={ListChecks} crumb="Tasks" title="Your" highlight="Tasks" subtitle="Track and manage all your AI tasks in one place." image={hero.url}
+      <PageHero icon={ListChecks} crumb="Tasks" title="Your" highlight="Tasks" subtitle="Track and manage all your AI tasks in one place." image={hero}
         action={<PrimaryButton className="px-7 py-3.5 text-lg" onClick={() => setCreating(true)}><Plus className="h-5 w-5" /> Create Task</PrimaryButton>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard layout="label-first" icon={CheckCircle2} tone="violet" value={String(tasks.length)} label="Total Tasks" spark={countPerDay(tasks, 10)} />
