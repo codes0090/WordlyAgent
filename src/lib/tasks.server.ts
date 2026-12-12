@@ -1,5 +1,4 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import type { Database } from "@/integrations/supabase/types";
 
 type Db = SupabaseClient<Database>;
@@ -11,32 +10,43 @@ export type TaskRunResult =
 type Reply = { status: "Completed"; result: string } | { status: "Failed"; error: string };
 
 async function generateAgentReply(agent: { name: string; instructions: string }, input: string): Promise<Reply> {
-  if (!process.env["LOVABLE_API_KEY"]) {
-    return { status: "Failed", error: "AI service is not configured. Set LOVABLE_API_KEY in the deployment environment." };
+  const apiKey = process.env["GEMINI_API_KEY"];
+  if (!apiKey) {
+    return { status: "Failed", error: "AI service is not configured. Set GEMINI_API_KEY in the deployment environment." };
   }
+  const model = process.env["GEMINI_MODEL"] || "gemini-3.8-flash";
+  const system = `You are "${agent.name}", an AI agent working inside a WorldyAgent workspace.\n\n${agent.instructions || "Be helpful, accurate and concise."}\n\nComplete the task you are given and reply with the finished result only, formatted as plain text.`;
 
   try {
-    const stream = await streamResponse({
-      model: "openai/gpt-6-astra",
-      instructions: `You are "${agent.name}", an AI agent working inside a WorldyAgent workspace.\n\n${agent.instructions || "Be helpful, accurate and concise."}\n\nComplete the task you are given and reply with the finished result only, formatted as plain text.`,
-      input,
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: input }] }],
+      }),
     });
-    let text = "";
-    for await (const event of stream) {
-      if (event.type === "response.output_text.delta") text += event.delta;
+
+    if (!response.ok) {
+      console.error("[tasks] Gemini request failed", response.status, await response.text());
+      if (response.status === 429) return { status: "Failed", error: "The AI request limit was reached. Run the task again later." };
+      if ([400, 401, 403].includes(response.status)) return { status: "Failed", error: "The AI service rejected the request. Check GEMINI_API_KEY and the server logs." };
+      if (response.status === 404) return { status: "Failed", error: "The configured AI model is unavailable. Check GEMINI_MODEL." };
+      return { status: "Failed", error: "The AI service is temporarily unavailable. Run the task again shortly." };
     }
-    text = text.trim();
+
+    const data = (await response.json()) as {
+      candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];
+    };
+    const text = (data.candidates?.[0]?.content?.parts ?? [])
+      .filter((part) => !part.thought)
+      .map((part) => part.text ?? "")
+      .join("")
+      .trim();
     if (!text) return { status: "Failed", error: "The agent returned an empty answer. Run the task again." };
     return { status: "Completed", result: text };
   } catch (error) {
     console.error("[tasks] agent run failed", error);
-    if (error instanceof GatewayError) {
-      if (error.httpStatus === 402) return { status: "Failed", error: "AI usage credits have run out. Add credits, then run the task again." };
-      if (error.httpStatus === 429) return { status: "Failed", error: "The AI service is busy right now. Run the task again in a minute." };
-      if (error.httpStatus === 401 || error.httpStatus === 403) return { status: "Failed", error: "The AI service rejected its credentials. Check LOVABLE_API_KEY and model access in the deployment environment." };
-      if (error.httpStatus === 404) return { status: "Failed", error: "The configured AI model is unavailable. Check model access for this workspace." };
-      if (error.httpStatus >= 500) return { status: "Failed", error: "The AI service is temporarily unavailable. Run the task again shortly." };
-    }
     return { status: "Failed", error: "The agent could not finish this task. Check the server logs for the run error, then retry." };
   }
 }
