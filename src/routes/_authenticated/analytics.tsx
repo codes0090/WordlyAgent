@@ -59,7 +59,7 @@ function Analytics() {
   const barMax = Math.max(...bars, 1);
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={BarChart3} crumb="Analytics" title="Analytics Dashboard" subtitle="Track your platform performance and growth." image={img}
         action={<div className="flex items-center gap-1 rounded-full border border-border bg-secondary/60 p-1">{(Object.keys(ranges) as RangeKey[]).map((r) => <Chip key={r} active={range === r} onClick={() => setRange(r)}>{r}</Chip>)}</div>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -73,9 +73,9 @@ function Analytics() {
           <CountChart days={days} series={[{ name: "Created", tone: "violet", data: created }, { name: "Completed", tone: "green", data: countPerDay(completed, days) }]} />
         </Panel>
         <Panel title="Task Outcomes" icon={TrendingUp} right={<span className="text-sm text-muted-foreground">Last {days} days</span>}>
-          <div className="flex items-center gap-6">
-            <div className="relative grid h-36 w-36 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(var(--violet) 0 ${donut * 0.6}%, var(--cyan) ${donut * 0.6}% ${donut}%, var(--muted) ${donut}%)` }}>
-              <div className="grid h-28 w-28 place-items-center rounded-full bg-card text-center"><div><div className="text-3xl font-bold">{formatRate(rate)}</div><div className="text-xs">Success Rate</div></div></div>
+          <div className="flex items-center gap-4 sm:gap-6">
+            <div className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full sm:h-36 sm:w-36" style={{ background: `conic-gradient(var(--violet) 0 ${donut * 0.6}%, var(--cyan) ${donut * 0.6}% ${donut}%, var(--muted) ${donut}%)` }}>
+              <div className="grid h-20 w-20 place-items-center rounded-full bg-card text-center sm:h-28 sm:w-28"><div><div className="text-2xl font-bold sm:text-3xl">{formatRate(rate)}</div><div className="text-xs">Success Rate</div></div></div>
             </div>
             <div className="flex-1 space-y-3 text-sm">
               {[["Completed", completed.length, "text-green"], ["Failed", failed.length, "text-orange"], ["Waiting or running", inRange.length - completed.length - failed.length, "text-blue"]].map(([l, v, c]) => <div key={String(l)} className="flex justify-between"><span>{l}</span><b className={String(c)}>{v}</b></div>)}
@@ -89,7 +89,7 @@ function Analytics() {
           {topAgents.length === 0 ? <p className="text-sm text-muted-foreground">No tasks in this period yet.</p> : (
             <div className="space-y-4">{topAgents.map((a) => {
               const share = Math.round((a.n / inRange.length) * 100);
-              return <div key={a.name} className="flex items-center gap-3 text-sm"><Bot className="h-5 w-5 shrink-0 text-violet" /><span className="w-28 truncate" title={a.name}>{a.name}</span><div className="flex-1"><Bar value={share} tone="cyan" /></div><span>{share}%</span></div>;
+              return <div key={a.name} className="flex items-center gap-3 text-sm"><Bot className="h-5 w-5 shrink-0 text-violet" /><span className="min-w-0 flex-1 truncate" title={a.name}>{a.name}</span><div className="w-16 shrink-0"><Bar value={share} tone="cyan" /></div><span className="shrink-0">{share}%</span></div>;
             })}</div>
           )}
         </Panel>

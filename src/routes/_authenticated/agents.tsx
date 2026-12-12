@@ -58,10 +58,10 @@ function Agents() {
   const openCreate = () => { setEditing(null); setDialogOpen(true); };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero title="Agents" subtitle="Create, manage and deploy powerful AI agents to automate your work." image={robot} />
       <div className="flex flex-wrap items-center gap-5">
-        <div className="panel grid flex-1 grid-cols-2 gap-4 p-5 md:grid-cols-4">
+        <div className="panel grid w-full flex-1 grid-cols-2 gap-4 p-5 md:grid-cols-4">
           {[
             { i: Bot, t: "violet" as const, v: agents.length, l: "Total Agents" },
             { i: Play, t: "green" as const, v: count("Active"), l: "Active" },
@@ -74,12 +74,12 @@ function Agents() {
             </div>
           ))}
         </div>
-        <PrimaryButton className="px-8 py-4 text-lg" onClick={openCreate}><Plus className="h-5 w-5" /> Create Agent</PrimaryButton>
+        <PrimaryButton className="w-full px-8 py-3 text-base sm:w-auto sm:py-4 sm:text-lg" onClick={openCreate}><Plus className="h-5 w-5" /> Create Agent</PrimaryButton>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex h-11 w-full max-w-md items-center gap-3 rounded-xl border border-border bg-secondary/60 px-4">
           <Search className="h-4 w-4 text-muted-foreground" />
-          <input aria-label="Filter agents by name" value={q} onChange={(e) => void navigate({ to: ".", search: e.target.value ? { q: e.target.value } : {}, replace: true })} placeholder="Search agents..." className="flex-1 bg-transparent text-sm outline-hidden" />
+          <input aria-label="Filter agents by name" value={q} onChange={(e) => void navigate({ to: ".", search: e.target.value ? { q: e.target.value } : {}, replace: true })} placeholder="Search agents..." className="w-full min-w-0 flex-1 bg-transparent text-sm outline-hidden" />
         </label>
         {filters.map((f) => <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>{f}</Chip>)}
         <div className="ml-auto">
@@ -105,7 +105,7 @@ function Agents() {
                   </div>
                   <Toggle label={`${a.name} active`} on={a.status === "Active"} disabled={setStatus.isPending} onChange={(v) => setStatus.mutate({ id: a.id, status: v ? "Active" : "Paused" })} />
                 </div>
-                <div className="flex items-center justify-between border-t border-border px-5 py-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-border px-5 py-3 text-sm">
                   <span className="flex items-center gap-2"><Play className="h-4 w-4 text-green" /><span><b>{mine.length}</b><br /><span className="text-xs text-muted-foreground">Runs</span></span></span>
                   <span className="flex items-center gap-2"><Timer className="h-4 w-4 text-green" /><span><b>{formatRate(successRate(mine))}</b><br /><span className="text-xs text-muted-foreground">Success</span></span></span>
                   <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{timeAgo(a.updated_at)}</span>

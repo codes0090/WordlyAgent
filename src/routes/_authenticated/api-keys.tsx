@@ -65,7 +65,7 @@ function ApiKeys() {
 
   if (!session.isAdmin) {
     return (
-      <div className="space-y-6">
+      <div className="w-full min-w-0 space-y-6">
         <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img} />
         <EmptyState icon={ShieldAlert} title="Only owners and admins can manage API keys" text="Ask the workspace owner to make you an admin, or to create a key for you." />
       </div>
@@ -73,7 +73,7 @@ function ApiKeys() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={KeyRound} crumb="API Keys" title="API Keys" subtitle="Manage your API keys to integrate WorldyAgent with your applications." image={img} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={KeyRound} tone="violet" value={String(keys.length)} label="Total Keys" />
@@ -85,7 +85,7 @@ function ApiKeys() {
         <Panel title={fresh ? "Your New API Key" : "Your API Key"} icon={Lock} right={fresh ? <Status s="Active" /> : undefined}>
           {fresh ? (
             <>
-              <div className="flex gap-3">
+              <div className="flex min-w-0 flex-wrap gap-3">
                 <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-border bg-secondary/60 px-4 py-3 font-mono text-sm">
                   <span data-testid="new-api-key" className="min-w-0 flex-1 break-all">{fresh.key}</span>
                 </div>
@@ -143,7 +143,7 @@ function ApiKeys() {
       <Modal open={creating} onOpenChange={setCreating} title="Create API key" description="Name the key after where you'll use it, so you can revoke the right one later.">
         <form onSubmit={submit} className="space-y-4">
           <Field label="Key name"><input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Production" className={fieldClass} /></Field>
-          <div className="flex justify-end gap-3"><GhostButton onClick={() => setCreating(false)}>Cancel</GhostButton><PrimaryButton type="submit" disabled={create.isPending}>{create.isPending ? "Creating…" : "Create key"}</PrimaryButton></div>
+          <div className="flex flex-wrap justify-end gap-3"><GhostButton onClick={() => setCreating(false)}>Cancel</GhostButton><PrimaryButton type="submit" disabled={create.isPending}>{create.isPending ? "Creating…" : "Create key"}</PrimaryButton></div>
         </form>
       </Modal>
       <Modal wide open={docs} onOpenChange={setDocs} title="API documentation" description="Run any active agent from your own code. Each call creates a task you can also see on the Tasks page.">

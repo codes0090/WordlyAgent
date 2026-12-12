@@ -83,7 +83,7 @@ function Team() {
   const canRemove = (m: Member) => m.role !== "owner" && (m.user_id === session.userId || session.isOwner || (session.workspace.role === "admin" && m.role === "member"));
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={Users} crumb="Team" title="Your Team" subtitle="Manage your team members, roles and permissions." image={img} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Users} tone="violet" layout="label-first" value={String(members.length)} label="Total Members" />
@@ -92,7 +92,7 @@ function Team() {
         <StatCard icon={CalendarDays} tone="violet" layout="label-first" value={String(thisMonth)} label="Joined, Last 30 Days" />
       </div>
       <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-        <Panel title="Team Members" icon={Users} right={<label className="flex items-center gap-2 rounded-xl border border-border bg-secondary/60 px-3 py-2"><Search className="h-4 w-4" /><input aria-label="Search members" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search members..." className="w-36 bg-transparent text-sm outline-hidden" /></label>}>
+        <Panel title="Team Members" icon={Users} right={<label className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-border bg-secondary/60 px-3 py-2 sm:w-auto"><Search className="h-4 w-4 shrink-0" /><input aria-label="Search members" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search members..." className="w-full min-w-0 bg-transparent text-sm outline-hidden sm:w-36" /></label>}>
           <div className="overflow-x-auto"><table className="w-full min-w-[600px] text-sm">
             <thead className="text-left text-muted-foreground"><tr>{["Member", "Role", "Status", "Joined", "Actions"].map((h) => <th key={h} className="pb-3 font-medium">{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-border">
@@ -134,9 +134,9 @@ function Team() {
             {session.isAdmin ? (
               <form onSubmit={submit}>
                 <p className="-mt-2 mb-4 text-sm text-muted-foreground">Enter their email and we'll send a sign-in link that accepts the private workspace invite. Only that email address can use it.</p>
-                <div className="flex gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row">
                   <input required type="email" maxLength={255} aria-label="Email address to invite" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter email address..." className={cn(fieldClass, "min-w-0 flex-1")} />
-                  <select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value)} className={cn(fieldClass, "w-auto")}>
+                  <select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value)} className={cn(fieldClass, "w-full sm:w-auto")}>
                     <option value="member">Member</option>
                     {session.isOwner && <option value="admin">Admin</option>}
                   </select>

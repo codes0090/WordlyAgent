@@ -120,7 +120,7 @@ function Billing() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero
         icon={CreditCard}
         crumb="Billing"
@@ -138,7 +138,7 @@ function Billing() {
         <div className="panel flex items-center gap-4 p-5">
           <IconTile icon={Crown} tone="violet" size="lg" />
           <div>
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               Current Plan <Status s="Active" />
             </div>
             <div className="text-lg font-bold">{plan.name} Plan</div>

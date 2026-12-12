@@ -91,7 +91,7 @@ function Workflows() {
   const openCreate = () => { setEditing(null); setFormOpen(true); };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={AudioWaveform} crumb="Workflows" title="Powerful" highlight="Workflows" subtitle="Automate complex tasks with visual workflows and AI agents." image={hero}
         action={<PrimaryButton onClick={openCreate}><Plus className="h-4 w-4" /> Create Workflow <ArrowRight className="h-4 w-4" /></PrimaryButton>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -120,10 +120,10 @@ function Workflows() {
                 const a = agents.find((x) => x.id === f.agent_id);
                 const runs = tasks.filter((t) => t.workflow_id === f.id).length;
                 return (
-                  <li key={f.id} className={cn("flex gap-4 rounded-xl px-2 py-4", selected?.id === f.id && "bg-accent/60")}>
+                  <li key={f.id} className={cn("flex min-w-0 flex-wrap items-start gap-3 rounded-xl px-2 py-4 sm:flex-nowrap sm:items-center sm:gap-4", selected?.id === f.id && "bg-accent/60")}>
                     <IconTile icon={iconFor(a?.icon ?? "Bot")} tone={toneFor(a?.tone ?? "blue")} />
                     <button type="button" onClick={() => setSelectedId(f.id)} className="min-w-0 flex-1 text-left">
-                      <div className="flex items-center justify-between gap-2"><span className="font-semibold">{f.name}</span><Status s={f.status} /></div>
+                      <div className="flex items-center justify-between gap-2"><span className="min-w-0 truncate font-semibold">{f.name}</span><Status s={f.status} /></div>
                       <p className="text-sm text-muted-foreground">{f.description || "No description"}</p>
                       <div className="mt-2 flex flex-wrap gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1"><Timer className="h-3.5 w-3.5" />{a?.name ?? "No agent"}</span>
@@ -131,7 +131,9 @@ function Workflows() {
                         <span className="flex items-center gap-1"><Play className="h-3.5 w-3.5" />{runs} runs</span>
                       </div>
                     </button>
-                    <Toggle label={`${f.name} active`} on={f.status === "Active"} disabled={setStatus.isPending} onChange={(v) => setStatus.mutate({ id: f.id, status: v ? "Active" : "Paused" })} />
+                    <div className="ml-auto sm:ml-0">
+                      <Toggle label={`${f.name} active`} on={f.status === "Active"} disabled={setStatus.isPending} onChange={(v) => setStatus.mutate({ id: f.id, status: v ? "Active" : "Paused" })} />
+                    </div>
                   </li>
                 );
               })}
@@ -144,8 +146,8 @@ function Workflows() {
                 <span className="px-2">{zoom}%</span>
                 <button type="button" className="px-3 py-1.5" onClick={() => setZoom((z) => Math.min(150, z + 10))}>Zoom +</button>
               </div>}>
-              <div className="overflow-hidden py-8">
-                <div className="flex items-center justify-center gap-4 transition-transform" style={{ transform: `scale(${zoom / 100})` }}>
+              <div className="overflow-x-auto py-8">
+                <div className="flex min-w-max items-center justify-center gap-4 px-2 transition-transform" style={{ transform: `scale(${zoom / 100})` }}>
                   <Node icon={Zap} title="Trigger" sub="Run button" cls="border-violet/60 bg-violet/20" />
                   <div className="h-0.5 w-10 bg-cyan" />
                   <Node icon={Bot} title="AI Agent" sub={agent?.name ?? "Not chosen"} cls="border-green/60 bg-green/15" />
@@ -224,7 +226,7 @@ function WorkflowForm({ ws, agents, flow, close, onCreated }: { ws: string; agen
       <Field label="Short description"><input maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What this workflow produces" className={fieldClass} /></Field>
       <Field label="Agent"><select required value={agentId} onChange={(e) => setAgentId(e.target.value)} className={fieldClass}>{agents.map((a) => <option key={a.id} value={a.id}>{a.name}{a.status === "Active" ? "" : ` (${a.status})`}</option>)}</select></Field>
       <Field label="Instructions for each run"><textarea required rows={5} maxLength={8000} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Write a short weekly status update for the team covering…" className={fieldClass} /></Field>
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex flex-wrap justify-end gap-3 pt-2">
         <GhostButton onClick={close}>Cancel</GhostButton>
         <PrimaryButton type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : flow ? "Save changes" : "Create workflow"}</PrimaryButton>
       </div>

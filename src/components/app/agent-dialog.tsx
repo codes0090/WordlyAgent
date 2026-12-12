@@ -48,7 +48,7 @@ function AgentForm({ workspaceId, agent, close }: { workspaceId: string; agent: 
         <Field label="Colour"><select value={tone} onChange={(e) => setTone(e.target.value)} className={fieldClass}>{tones.map((t) => <option key={t}>{t}</option>)}</select></Field>
         <Field label="Status"><select value={status} onChange={(e) => setStatus(e.target.value)} className={fieldClass}>{["Active", "Paused", "Draft"].map((s) => <option key={s}>{s}</option>)}</select></Field>
       </div>
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex flex-wrap justify-end gap-3 pt-2">
         <GhostButton onClick={close}>Cancel</GhostButton>
         <PrimaryButton type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : agent ? "Save changes" : "Create agent"}</PrimaryButton>
       </div>

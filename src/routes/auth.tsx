@@ -88,14 +88,14 @@ function AuthPage() {
 
   const title = mode === "login" ? ["Welcome", "Back!"] : mode === "signup" ? ["Create", "Account"] : ["Reset", "Password"];
   const subtitle = mode === "login" ? "Sign in to your WorldyAgent account" : mode === "signup" ? (invite ? "Create your account to join the workspace you were invited to" : "Start building with WorldyAgent") : "We'll email you a link to choose a new password";
-  const inputClass = "min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground";
+  const inputClass = "w-full min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-background">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-blue/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 right-1/4 h-[28rem] w-[28rem] rounded-full bg-violet/20 blur-3xl" />
 
-      <div className="relative grid min-h-screen lg:grid-cols-[58%_42%]">
+      <div className="relative grid min-h-screen w-full min-w-0 lg:grid-cols-[58%_42%]">
         <div className="absolute inset-0 lg:relative lg:min-h-screen">
           <img
             src={loginHero}
@@ -106,10 +106,10 @@ function AuthPage() {
           <div className="absolute inset-0 bg-background/65 lg:bg-transparent lg:bg-linear-to-r lg:from-transparent lg:via-background/10 lg:to-background" />
         </div>
 
-        <main className="relative z-10 flex min-h-screen items-center justify-center px-4 py-8 sm:px-8 lg:px-7 xl:px-12">
-          <div className="w-full max-w-[540px]">
+        <main className="relative z-10 flex min-h-screen w-full min-w-0 items-center justify-center px-4 py-8 sm:px-8 lg:px-7 xl:px-12">
+          <div className="w-full min-w-0 max-w-[420px] sm:max-w-[540px]">
             <div className="mb-7 flex flex-col items-center">
-              <LogoImage className="h-14 sm:h-16" />
+              <LogoImage className="h-14 max-w-full sm:h-16" />
               <div className="mt-2 flex items-center gap-3 text-[10px] font-medium tracking-[0.32em] text-muted-foreground sm:text-xs">
                 <span className="h-px w-8 bg-muted-foreground/60" />
                 AI AGENT PLATFORM
@@ -117,7 +117,7 @@ function AuthPage() {
               </div>
             </div>
 
-            <form onSubmit={submit} className="rounded-[2rem] border border-violet/70 bg-card/85 p-6 shadow-glow backdrop-blur-xl sm:p-9">
+            <form onSubmit={submit} className="w-full min-w-0 rounded-[2rem] border border-violet/70 bg-card/85 p-5 shadow-glow backdrop-blur-xl sm:p-8">
               <div className="text-center">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
                   {title[0]} <span className="text-gradient">{title[1]}</span>
@@ -161,12 +161,12 @@ function AuthPage() {
               </div>
 
               {mode === "login" && (
-                <div className="mt-5 flex justify-end text-sm">
-                  <button type="button" onClick={() => { setMode("forgot"); setNotice(null); }} className="font-medium text-cyan hover:underline">Forgot Password?</button>
+                <div className="mt-5 flex w-full min-w-0 justify-end text-sm">
+                  <button type="button" onClick={() => { setMode("forgot"); setNotice(null); }} className="whitespace-nowrap font-medium text-cyan hover:underline">Forgot Password?</button>
                 </div>
               )}
 
-              <button type="submit" disabled={busy} className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-violet via-blue to-cyan py-3.5 text-lg font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
+              <button type="submit" disabled={busy} className="mt-6 flex w-full min-w-0 items-center justify-center gap-2.5 rounded-full bg-linear-to-r from-violet via-blue to-cyan py-3 text-base font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
                 <LogIn className="h-5 w-5" />
                 {busy ? "Please wait…" : mode === "login" ? "Sign In" : mode === "signup" ? "Create Account" : "Send Reset Link"}
               </button>
@@ -182,14 +182,14 @@ function AuthPage() {
                     type="button"
                     disabled={busy}
                     onClick={() => void google()}
-                    className="flex h-12 w-full items-center justify-center gap-2.5 rounded-full border border-[#8E918F] bg-[#131314] px-3 text-sm font-medium text-[#E3E3E3] transition hover:brightness-125 disabled:opacity-60"
+                    className="flex h-12 w-full min-w-0 items-center justify-center gap-2.5 rounded-full border border-[#8E918F] bg-[#131314] px-3 text-center text-sm font-medium text-[#E3E3E3] transition hover:brightness-125 disabled:opacity-60"
                   >
                     <GoogleIcon /> Continue with Google
                   </button>
                 </>
               )}
 
-              <p className="mt-6 text-center text-sm">
+              <p className="mt-6 flex flex-wrap items-center justify-center gap-x-1 text-center text-sm sm:text-base">
                 {mode === "login" ? "Don't have an account? " : mode === "signup" ? "Already have an account? " : "Remembered it? "}
                 <button type="button" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setNotice(null); }} className="inline-flex items-center gap-1 font-medium text-cyan hover:underline">
                   {mode === "login" ? "Create one now" : "Sign in"} <ArrowRight className="h-4 w-4" />
@@ -205,7 +205,7 @@ function AuthPage() {
 
 function Field({ icon: Icon, label, children }: { icon: typeof Mail; label: string; children: ReactNode }) {
   return (
-    <label className="flex min-h-14 items-center gap-3 rounded-2xl border border-violet/60 bg-secondary/35 px-5 py-3 transition focus-within:border-cyan">
+    <label className="flex min-h-14 w-full min-w-0 items-center gap-3 rounded-2xl border border-violet/60 bg-secondary/35 px-4 py-3 transition focus-within:border-cyan sm:px-5">
       <Icon className="h-5 w-5 shrink-0 text-muted-foreground" />
       <span className="sr-only">{label}</span>
       {children}

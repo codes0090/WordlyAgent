@@ -70,9 +70,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen" style={accentStyle}>
+    <div className="flex min-h-screen w-full min-w-0 overflow-x-clip" style={accentStyle}>
       {open && <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setOpen(false)} />}
-      <aside className={`fixed inset-y-0 left-0 z-50 h-screen w-72 shrink-0 flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar px-5 py-6 transition-transform lg:sticky lg:top-0 lg:flex lg:translate-x-0 lg:bg-sidebar/80 ${open ? "flex translate-x-0" : "hidden -translate-x-full lg:flex"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 h-dvh w-72 max-w-[calc(100vw-2rem)] shrink-0 flex-col overscroll-contain overflow-y-auto border-r border-sidebar-border bg-sidebar px-5 py-6 transition-transform lg:sticky lg:top-0 lg:flex lg:translate-x-0 lg:bg-sidebar/80 ${open ? "flex translate-x-0" : "hidden -translate-x-full lg:flex"}`}>
         <div className="flex items-start justify-between">
           <Logo className="h-11" />
           <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-secondary/70 lg:hidden"><X className="h-5 w-5" /></button>
@@ -138,7 +138,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="flex items-center gap-3 sm:gap-4">
           <form onSubmit={submitSearch} role="search" className="flex h-12 min-w-0 max-w-2xl flex-1 items-center gap-3 rounded-2xl border border-border bg-secondary/60 px-4">
             <Search className="h-5 w-5 text-muted-foreground" />
-            <input aria-label="Search agents" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search your agents and press Enter..." className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
+            <input aria-label="Search agents" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search agents..." className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
           </form>
           <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             {path !== "/" && (
@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/settings" aria-label="Account settings" className="hidden sm:block"><UserAvatar name={name} path={session.profile.avatar_path} /></Link>
           </div>
         </header>
-        <main className="mt-4">{children}</main>
+        <main className="mt-4 min-w-0">{children}</main>
       </div>
     </div>
   );

@@ -112,18 +112,18 @@ export function PageHero({ icon: Icon, crumb, title, highlight, subtitle, image,
   image: string; action?: ReactNode; before?: boolean;
 }) {
   return (
-    <section className="relative flex min-h-[160px] items-end sm:min-h-[210px] justify-between gap-6 pb-4">
+    <section className="relative flex min-h-[140px] flex-col items-start justify-end gap-3 pb-4 sm:min-h-[210px] sm:flex-row sm:items-end sm:justify-between sm:gap-6">
       <div className="relative z-10 max-w-2xl">
         {crumb && Icon && (
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/70 px-3 py-1.5 text-sm">
             <Icon className="h-4 w-4 text-violet" /> {crumb}
           </div>
         )}
-        <h1 className="flex flex-wrap items-center gap-x-3 text-3xl font-extrabold sm:text-5xl tracking-tight">
+        <h1 className="flex flex-wrap items-center gap-x-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
           {before && highlight && <span className="text-gradient">{highlight}</span>}
           <span>{title}</span>
           {!before && highlight && <span className="text-gradient">{highlight}</span>}
-          <Star4 className="h-7 w-7 text-cyan" />
+          <Star4 className="h-6 w-6 text-cyan sm:h-7 sm:w-7" />
         </h1>
         <p className="mt-3 text-base text-foreground/80 sm:text-lg">{subtitle}</p>
       </div>
@@ -133,7 +133,7 @@ export function PageHero({ icon: Icon, crumb, title, highlight, subtitle, image,
         fetchPriority="high"
         className="hero-art pointer-events-none absolute right-0 top-0 hidden h-full max-h-[240px] w-auto object-contain md:block"
       />
-      {action && <div className="relative z-10 shrink-0">{action}</div>}
+      {action && <div className="relative z-10 max-w-full sm:shrink-0">{action}</div>}
     </section>
   );
 }
@@ -144,12 +144,12 @@ export function Panel({ title, icon: Icon, iconTone = "violet", right, children,
   return (
     <div className={cn("panel p-5", className)}>
       {title && (
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
             {Icon && <Icon className={cn("h-5 w-5", toneText[iconTone])} />}
-            <h2 className="text-lg font-semibold">{title}</h2>
+            <h2 className="min-w-0 text-lg font-semibold">{title}</h2>
           </div>
-          {right}
+          {right && <div className="ml-auto max-w-full">{right}</div>}
         </div>
       )}
       {children}
@@ -223,7 +223,7 @@ export function AreaChart({ series, labels, yTicks, height = 200 }: {
       <div className="flex flex-col justify-between pb-6 text-xs text-muted-foreground" style={{ height }}>
         {yTicks.map((t) => <span key={t}>{t}</span>)}
       </div>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="w-full" style={{ height: height - 24 }}>
           <defs>
             {series.map((s) => (
@@ -257,7 +257,7 @@ export function AreaChart({ series, labels, yTicks, height = 200 }: {
 
 export function Legend({ items }: { items: { name: string; tone: Tone }[] }) {
   return (
-    <div className="flex items-center gap-4 text-sm">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
       {items.map((i) => (
         <span key={i.name} className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: toneVar[i.tone] }} /> {i.name}
@@ -275,7 +275,7 @@ export function Bar({ value, tone = "violet" }: { value: number; tone?: Tone }) 
   );
 }
 
-export const fieldClass = "w-full rounded-xl border border-border bg-secondary/60 px-4 py-2.5 text-sm outline-hidden transition placeholder:text-muted-foreground focus:border-cyan disabled:opacity-60";
+export const fieldClass = "w-full min-w-0 rounded-xl border border-border bg-secondary/60 px-4 py-2.5 text-sm outline-hidden transition placeholder:text-muted-foreground focus:border-cyan disabled:opacity-60";
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (

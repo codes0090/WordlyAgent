@@ -94,7 +94,7 @@ function Tasks() {
   const dayNames = [6, 5, 4, 3, 2, 1, 0].map((n) => new Date(Date.now() - n * 86_400_000).toLocaleDateString("en-US", { weekday: "short" }));
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={ListChecks} crumb="Tasks" title="Your" highlight="Tasks" subtitle="Track and manage all your AI tasks in one place." image={hero}
         action={<PrimaryButton className="px-7 py-3.5 text-lg" onClick={() => setCreating(true)}><Plus className="h-5 w-5" /> Create Task</PrimaryButton>} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -104,7 +104,7 @@ function Tasks() {
         <StatCard layout="label-first" icon={Pause} tone="orange" value={String(count("Failed"))} label="Failed" />
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex h-11 w-64 items-center gap-3 rounded-xl border border-border bg-secondary/60 px-4"><Search className="h-4 w-4 text-muted-foreground" /><input aria-label="Search tasks" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tasks..." className="min-w-0 flex-1 bg-transparent text-sm outline-hidden" /></label>
+        <label className="flex h-11 w-full items-center gap-3 rounded-xl border border-border bg-secondary/60 px-4 sm:w-64"><Search className="h-4 w-4 text-muted-foreground" /><input aria-label="Search tasks" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tasks..." className="w-full min-w-0 flex-1 bg-transparent text-sm outline-hidden" /></label>
         {(["All", ...statuses] as const).map((l) => (
           <button key={l} type="button" aria-pressed={filter === l} onClick={() => setFilter(l)} className={cn("rounded-full border px-4 py-2 text-sm", filter === l ? "border-transparent bg-gradient-primary shadow-glow" : "border-border bg-secondary/60")}>{l} <span className="opacity-70">({l === "All" ? tasks.length : count(l)})</span></button>
         ))}

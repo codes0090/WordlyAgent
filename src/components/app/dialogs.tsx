@@ -7,7 +7,7 @@ export function Modal({ open, onOpenChange, title, description, children, wide =
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={`max-h-[90vh] overflow-y-auto border-violet/50 bg-card ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}>
+      <DialogContent className={`max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto border-violet/50 bg-card ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

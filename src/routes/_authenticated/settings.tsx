@@ -126,7 +126,7 @@ function SettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero title="Settings" subtitle="Manage your WorldyAgent account and preferences." image={img} />
       <div className="grid gap-5 xl:grid-cols-[240px_1fr_1fr]">
         <nav aria-label="Settings sections" className="panel h-fit space-y-1 p-3 xl:row-span-3">
@@ -149,7 +149,7 @@ function SettingsPage() {
               </div>
               <div className="min-w-0 flex-1 space-y-1.5 text-sm">
                 {editingName ? (
-                  <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate({ full_name: name.trim() }, { onSuccess: () => setEditingName(false) }); }}>
+                  <form className="flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate({ full_name: name.trim() }, { onSuccess: () => setEditingName(false) }); }}>
                     <input required maxLength={80} aria-label="Full name" value={name} onChange={(e) => setName(e.target.value)} className={fieldClass} />
                     <PrimaryButton type="submit" disabled={saveProfile.isPending} className="py-2 text-sm">Save</PrimaryButton>
                     <GhostButton onClick={() => setEditingName(false)}>Cancel</GhostButton>
@@ -175,8 +175,8 @@ function SettingsPage() {
         <div id="security">
           <Panel title="Security Settings" icon={Shield} iconTone="cyan">
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-3"><Lock className="h-5 w-5 text-violet" /><span className="flex-1">Password</span><GhostButton onClick={() => setPwOpen(true)}>Change</GhostButton></div>
-              <div className="flex items-center gap-3"><Monitor className="h-5 w-5 text-violet" /><span className="flex-1">Login Sessions</span><GhostButton onClick={() => void signOutEverywhere()}>Sign out everywhere</GhostButton></div>
+              <div className="flex flex-wrap items-center gap-3"><Lock className="h-5 w-5 text-violet" /><span className="min-w-0 flex-1">Password</span><GhostButton onClick={() => setPwOpen(true)}>Change</GhostButton></div>
+              <div className="flex flex-wrap items-center gap-3"><Monitor className="h-5 w-5 text-violet" /><span className="min-w-0 flex-1">Login Sessions</span><GhostButton onClick={() => void signOutEverywhere()}>Sign out everywhere</GhostButton></div>
             </div>
           </Panel>
         </div>
@@ -192,9 +192,9 @@ function SettingsPage() {
         </div>
         <div id="danger">
           <Panel title="Danger Zone" icon={AlertTriangle} iconTone="orange">
-            <div className="flex items-center gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4">
-              <div className="flex-1"><div className="font-medium text-destructive">Delete Account</div><div className="text-xs text-muted-foreground">Permanently delete your account and all data.</div></div>
-              <button type="button" onClick={() => { setConfirmText(""); setDangerOpen(true); }} className="flex items-center gap-2 rounded-xl bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground"><Trash2 className="h-4 w-4" /> Delete Account</button>
+            <div className="flex flex-col gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4 sm:flex-row sm:items-center">
+              <div className="min-w-0 flex-1"><div className="font-medium text-destructive">Delete Account</div><div className="text-xs text-muted-foreground">Permanently delete your account and all data.</div></div>
+              <button type="button" onClick={() => { setConfirmText(""); setDangerOpen(true); }} className="flex items-center justify-center gap-2 rounded-xl bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground"><Trash2 className="h-4 w-4" /> Delete Account</button>
             </div>
           </Panel>
         </div>
@@ -202,13 +202,13 @@ function SettingsPage() {
       <Modal open={pwOpen} onOpenChange={setPwOpen} title="Change password" description="Choose a new password of at least 8 characters.">
         <form onSubmit={changePassword} className="space-y-4">
           <Field label="New password"><input required type="password" minLength={8} maxLength={72} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={fieldClass} /></Field>
-          <div className="flex justify-end gap-3"><GhostButton onClick={() => setPwOpen(false)}>Cancel</GhostButton><PrimaryButton type="submit" disabled={savingPw}>{savingPw ? "Saving…" : "Change password"}</PrimaryButton></div>
+          <div className="flex flex-wrap justify-end gap-3"><GhostButton onClick={() => setPwOpen(false)}>Cancel</GhostButton><PrimaryButton type="submit" disabled={savingPw}>{savingPw ? "Saving…" : "Change password"}</PrimaryButton></div>
         </form>
       </Modal>
       <Modal open={dangerOpen} onOpenChange={setDangerOpen} title="Delete your account?" description="This permanently deletes your account and every workspace you own, including their agents, workflows, tasks and API keys. It cannot be undone.">
         <form onSubmit={confirmDelete} className="space-y-4">
           <Field label='Type DELETE to confirm'><input required value={confirmText} onChange={(e) => setConfirmText(e.target.value)} className={fieldClass} /></Field>
-          <div className="flex justify-end gap-3"><GhostButton onClick={() => setDangerOpen(false)}>Cancel</GhostButton><button type="submit" disabled={confirmText !== "DELETE" || deleting} className="rounded-xl bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">{deleting ? "Deleting…" : "Delete my account"}</button></div>
+          <div className="flex flex-wrap justify-end gap-3"><GhostButton onClick={() => setDangerOpen(false)}>Cancel</GhostButton><button type="submit" disabled={confirmText !== "DELETE" || deleting} className="rounded-xl bg-destructive px-4 py-2 text-sm font-semibold text-destructive-foreground disabled:opacity-50">{deleting ? "Deleting…" : "Delete my account"}</button></div>
         </form>
       </Modal>
     </div>

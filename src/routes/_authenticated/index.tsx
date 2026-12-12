@@ -43,11 +43,11 @@ function Dashboard() {
   const completed = countPerDay(tasks.filter((t) => t.status === "Completed"), 30);
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <section className="relative min-h-[150px] sm:min-h-[230px]">
         <img src={globe} alt="" fetchPriority="high" className="hero-art pointer-events-none absolute -top-16 right-0 hidden h-[290px] md:block" />
         <div className="relative z-10 pt-8">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Welcome back, <span className="text-gradient">{firstName}</span> 👋</h1>
+          <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-5xl">Welcome back, <span className="text-gradient">{firstName}</span> 👋</h1>
           <p className="mt-3 text-lg text-foreground/80">Your AI workspace is ready. Let's build something amazing today!</p>
           <div className="mt-4 h-1 w-20 rounded-full bg-gradient-primary" />
         </div>

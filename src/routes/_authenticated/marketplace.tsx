@@ -50,7 +50,7 @@ function Marketplace() {
     );
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <PageHero icon={Store} crumb="Marketplace" title="Discover Powerful" highlight="AI Agents" subtitle="Explore, use and customize pre-built agents to supercharge your productivity." image={hero} />
       <div className="-mt-4 flex flex-wrap gap-6 text-sm">{[`${items.length} Ready-Made Agents`, "One-Click Install", "Fully Customizable"].map((x) => <span key={x} className="flex items-center gap-2"><CheckCircle2 className="h-5 w-5 text-green" />{x}</span>)}</div>
       <div className="flex flex-wrap items-center gap-2.5">
