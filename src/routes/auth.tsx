@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import loginHero from "../../image-originals/login-hero.webp";
 import { LogoImage } from "@/components/app/logo";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { INVITE_STORAGE_KEY } from "@/lib/data";
 import { seo } from "@/lib/seo";
 
@@ -71,17 +70,12 @@ function AuthPage() {
 
   async function google() {
     setBusy(true);
-    try {
-      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
-      if (result.error) {
-        toast.error("Google sign-in didn't complete. Please try again.");
-        return;
-      }
-      if (result.redirected) return;
-      await navigate({ to: "/", replace: true });
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Google sign-in didn't complete. Please try again.");
-    } finally {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/auth` },
+    });
+    if (error) {
+      toast.error(error.message);
       setBusy(false);
     }
   }
